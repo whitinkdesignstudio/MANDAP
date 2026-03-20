@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANDAP Ethics — GTM Strategy 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-dark: #0F6E56;
+    --amber: #EF9F27;
+    --amber-light: #FAEEDA;
+    --amber-dark: #854F0B;
+    --blue: #378ADD;
+    --blue-light: #E6F1FB;
+    --red: #E24B4A;
+    --red-light: #FCEBEB;
+    --text: #1a1a1a;
+    --text-muted: #6b7280;
+    --text-light: #9ca3af;
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --border-med: rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: #0f1a14;
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(29,158,117,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(239,159,39,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .header-tag {
+    display: inline-block;
+    background: rgba(29,158,117,0.2);
+    color: #5DCAA5;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(29,158,117,0.3);
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+  .header h1 span { color: #5DCAA5; }
+  .header-sub {
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .header-stat { }
+  .header-stat-val {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+  }
+  .header-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+  .header-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+    align-self: stretch;
+  }
+
+  /* NAV */
+  .nav-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+  }
+  .nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    padding: 1rem 1.25rem;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-btn:hover { color: var(--green); }
+  .nav-btn.active { color: var(--green); border-bottom-color: var(--green); }
+
+  /* MAIN */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  .section { display: none; animation: fadeUp 0.25s ease; }
+  .section.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .tag-green { background: var(--green-light); color: var(--green-dark); }
+  .tag-amber { background: var(--amber-light); color: var(--amber-dark); }
+  .tag-red { background: var(--red-light); color: #A32D2D; }
+  .tag-blue { background: var(--blue-light); color: #185FA5; }
+
+  /* METRICS GRID */
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 1.75rem; }
+  .metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+  }
+  .metric-label { font-size: 11px; color: var(--text-light); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .metric-val { font-size: 1.6rem; font-weight: 600; font-family: 'Playfair Display', serif; color: var(--text); }
+  .metric-val.green { color: var(--green-dark); }
+  .metric-val.amber { color: var(--amber-dark); }
+  .metric-val.red { color: #A32D2D; }
+  .metric-sub { font-size: 11.5px; color: var(--text-light); margin-top: 4px; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+
+  @media (max-width: 680px) {
+    .two-col { grid-template-columns: 1fr; }
+    .three-col { grid-template-columns: 1fr; }
+  }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: #f5f5f2;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafaf8; }
+  .g { color: var(--green-dark); font-weight: 600; }
+  .a { color: var(--amber-dark); font-weight: 500; }
+  .r { color: #A32D2D; }
+  tfoot td { background: #f0fdf6; font-weight: 600; color: var(--green-dark); border-top: 2px solid var(--green-light); }
+
+  /* HOOK CARDS */
+  .hook {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green);
+    border-radius: 0 12px 12px 0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.875rem;
+    transition: box-shadow 0.2s;
+  }
+  .hook:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+  .hook-num { font-size: 10px; font-weight: 700; color: var(--green); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 5px; }
+  .hook-text { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; font-family: 'Playfair Display', serif; font-style: italic; }
+  .hook-why { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* RISK CARDS */
+  .risk {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .risk-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+  .risk-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .risk-body { font-size: 12.5px; color: var(--text-muted); line-height: 1.7; }
+
+  /* FUNNEL */
+  .funnel-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 0.75rem;
+  }
+  .funnel-cold { border-left: 4px solid var(--blue); }
+  .funnel-warm { border-left: 4px solid var(--amber); }
+  .funnel-hot { border-left: 4px solid var(--green); }
+  .funnel-main-label { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .funnel-detail { font-size: 12px; color: var(--text-muted); }
+  .funnel-pct { font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+
+  /* BAR */
+  .bar-row { margin-bottom: 1.1rem; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
+  .bar-track { height: 8px; background: #f0ede8; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+
+  /* TOGGLE */
+  .toggle { display: flex; gap: 6px; margin-bottom: 1.5rem; }
+  .toggle-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border-med);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .toggle-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+  .scenario { display: none; }
+  .scenario.active { display: block; }
+
+  /* WEEK ROWS */
+  .week-row {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .week-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .week-pill {
+    min-width: 90px;
+    text-align: center;
+    background: #f5f5f2;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+  }
+  .week-tasks { flex: 1; }
+  .week-task { font-size: 13px; color: var(--text); margin-bottom: 5px; padding-left: 14px; position: relative; }
+  .week-task::before { content: '→'; position: absolute; left: 0; color: var(--green); font-size: 11px; }
+
+  /* MONTH LABEL */
+  .month-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 1.75rem 0 0.875rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .month-label:first-child { margin-top: 0; }
+
+  /* PILLS */
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .pill-g { background: var(--green-light); color: var(--green-dark); }
+  .pill-a { background: var(--amber-light); color: var(--amber-dark); }
+  .pill-b { background: var(--blue-light); color: #185FA5; }
+  .pill-r { background: var(--red-light); color: #A32D2D; }
+
+  /* FOOTER */
+  .footer {
+    background: #0f1a14;
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .footer strong { color: rgba(255,255,255,0.6); }
+
+  /* PRINT */
+  @media print {
+    .nav-wrap { position: relative; }
+    .section { display: block !important; page-break-inside: avoid; margin-bottom: 3rem; }
+    .section-header h2::before { content: ''; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-tag">Confidential · GTM Strategy 2026</div>
+    <h1>MANDAP <span>Ethics</span></h1>
+    <div class="header-sub">Go-To-Market War Room · Gujarat + NRI Markets · Men's Ethnic Wear</div>
+    <div class="header-meta">
+      <div class="header-stat">
+        <div class="header-stat-val">₹30L</div>
+        <div class="header-stat-label">Revenue Target</div>
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-stat">
+        <div class="header-stat-val">2,000</div>
+        <div class="header-stat-label">Orders Required</div>
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-stat">
+        <div class="header-stat-val">May → Oct</div>
+        <div class="header-stat-label">Campaign Window</div>
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-stat">
+        <div class="header-stat-val">38%</div>
+        <div class="header-stat-label">Net Margin @ ROAS 5x</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav">
+    <button class="nav-btn active" onclick="show('economics',this)">1. Unit Economics</button>
+    <button class="nav-btn" onclick="show('revenue',this)">2. Revenue Plan</button>
+    <button class="nav-btn" onclick="show('adspend',this)">3. Ad Spend</button>
+    <button class="nav-btn" onclick="show('funnel',this)">4. Funnel Design</button>
+    <button class="nav-btn" onclick="show('creative',this)">5. Creative Strategy</button>
+    <button class="nav-btn" onclick="show('positioning',this)">6. Positioning</button>
+    <button class="nav-btn" onclick="show('aov',this)">7. AOV Expansion</button>
+    <button class="nav-btn" onclick="show('nri',this)">8. NRI Strategy</button>
+    <button class="nav-btn" onclick="show('risk',this)">9. Risk Analysis</button>
+    <button class="nav-btn" onclick="show('roadmap',this)">10. Roadmap</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ===== SECTION 1: UNIT ECONOMICS ===== -->
+<div id="sec-economics" class="section active">
+  <div class="section-header">
+    <h2>Unit Economics Validation</h2>
+    <span class="tag tag-green">Validated</span>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Selling Price (AOV)</div><div class="metric-val">₹1,500</div><div class="metric-sub">Current baseline</div></div>
+    <div class="metric"><div class="metric-label">Mfg + Ship + PG</div><div class="metric-val">₹630</div><div class="metric-sub">Pre-ad cost per order</div></div>
+    <div class="metric"><div class="metric-label">Gross Margin</div><div class="metric-val green">58%</div><div class="metric-sub">Before ad spend</div></div>
+    <div class="metric"><div class="metric-label">Profit @ ROAS 3.5x</div><div class="metric-val amber">₹441</div><div class="metric-sub">CAC = ₹429</div></div>
+    <div class="metric"><div class="metric-label">Profit @ ROAS 5x</div><div class="metric-val green">₹570</div><div class="metric-sub">CAC = ₹300</div></div>
+    <div class="metric"><div class="metric-label">Net Margin @ ROAS 5x</div><div class="metric-val green">38%</div><div class="metric-sub">Healthy for D2C</div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">P&L Per Order</div>
+      <div class="table-wrap">
+        <table>
+          <tr><td>Selling Price</td><td style="text-align:right">₹1,500</td></tr>
+          <tr><td>Manufacturing Cost</td><td style="text-align:right" class="r">−₹500</td></tr>
+          <tr><td>Shipping + Packaging</td><td style="text-align:right" class="r">−₹100</td></tr>
+          <tr><td>Payment Gateway (2%)</td><td style="text-align:right" class="r">−₹30</td></tr>
+          <tr><td><strong>Pre-Ad Profit</strong></td><td style="text-align:right" class="g"><strong>₹870</strong></td></tr>
+          <tr><td>Ad Spend @ ROAS 3.5x</td><td style="text-align:right" class="a">−₹429</td></tr>
+          <tr><td><strong>Net Profit @ ROAS 3.5x</strong></td><td style="text-align:right" class="a"><strong>₹441</strong></td></tr>
+          <tr><td>Ad Spend @ ROAS 5x</td><td style="text-align:right" class="r">−₹300</td></tr>
+          <tr><td><strong>Net Profit @ ROAS 5x</strong></td><td style="text-align:right" class="g"><strong>₹570</strong></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Key Risks</div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;">⚠ New pixel — no audience data</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">First 60 days will likely see ROAS 1.5–2.5x. Budget ₹40–60K as "learning tax." It's not waste — it's buying pixel data for October.</div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;">⚠ Return rate not factored</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">Ethnic wear avg return: 12–18%. Each return costs ₹200–250 logistics. Buffer ₹30–50 per order in true cost model.</div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;">⚡ Seasonal concentration risk</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">60–70% of orders will come in October (Navratri). Cash flow must support 5-month ramp without panic-scaling.</div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;">⚡ Men's-only limits AOV potential</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">Women buy 60% of men's ethnic wear. No women's collection means no couple bundles, no gifting kits at full AOV potential.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Improvement Levers — Priority Order</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Lever</th><th>Current</th><th>Target</th><th>Profit Impact / Order</th><th>Effort</th></tr>
+        <tr><td>AOV via bundle (kurta + churidar/stole)</td><td>₹1,500</td><td>₹2,200</td><td class="g">+₹420</td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr><td>ROAS improvement via creative testing</td><td>3.5x</td><td>5x</td><td class="g">+₹129 saved CAC</td><td><span class="pill pill-a">Medium</span></td></tr>
+        <tr><td>Reduce mfg cost via volume orders</td><td>₹500</td><td>₹430</td><td class="g">+₹70</td><td><span class="pill pill-a">Medium</span></td></tr>
+        <tr><td>Negotiate payment gateway rate</td><td>2%</td><td>1.5%</td><td>+₹7.50</td><td><span class="pill pill-g">Low</span></td></tr>
+        <tr><td>Pre-paid discount to reduce returns</td><td>—</td><td>₹50 off prepaid</td><td class="g">+₹100 saved logistics</td><td><span class="pill pill-g">Low</span></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 2: REVENUE PLANNING ===== -->
+<div id="sec-revenue" class="section">
+  <div class="section-header">
+    <h2>Revenue Planning</h2>
+    <span class="tag tag-green">₹30L Target</span>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Total Orders Needed</div><div class="metric-val">2,000</div><div class="metric-sub">@ AOV ₹1,500</div></div>
+    <div class="metric"><div class="metric-label">Selling Window</div><div class="metric-val">~150</div><div class="metric-sub">Days (May 1 → Oct 10)</div></div>
+    <div class="metric"><div class="metric-label">Avg Daily Orders</div><div class="metric-val">13.3</div><div class="metric-sub">Across full window</div></div>
+    <div class="metric"><div class="metric-label">Navratri Peak</div><div class="metric-val">70–100</div><div class="metric-sub">Orders/day (9 nights)</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Monthly Revenue & Order Breakdown</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Month</th><th>Phase</th><th>Orders</th><th>AOV Target</th><th>Revenue</th><th>Cumulative</th><th>Key Driver</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>May 2026</td><td><span class="pill pill-a">Learning</span></td><td>80</td><td>₹1,500</td><td>₹1.20L</td><td>₹1.20L</td><td>Pixel warming, creative testing</td></tr>
+          <tr><td>June 2026</td><td><span class="pill pill-a">Building</span></td><td>150</td><td>₹1,600</td><td>₹2.40L</td><td>₹3.60L</td><td>Retargeting audiences live, Eid</td></tr>
+          <tr><td>July 2026</td><td><span class="pill pill-b">Scaling</span></td><td>250</td><td>₹1,700</td><td>₹4.25L</td><td>₹7.85L</td><td>Monsoon gifting, Eid orders</td></tr>
+          <tr><td>August 2026</td><td><span class="pill pill-b">Scaling</span></td><td>350</td><td>₹1,800</td><td>₹6.30L</td><td>₹14.15L</td><td>Janmashtami, Raksha Bandhan gifting</td></tr>
+          <tr><td>September 2026</td><td><span class="pill pill-b">Pre-Peak</span></td><td>400</td><td>₹1,900</td><td>₹7.60L</td><td>₹21.75L</td><td>Navratri anticipation, NRI spike</td></tr>
+          <tr><td>Oct 1–10 (Navratri)</td><td><span class="pill pill-g">Peak</span></td><td>770</td><td>₹2,000</td><td>₹15.40L</td><td>₹37.15L</td><td>Full festival push, max ad spend</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2"><strong>Total</strong></td><td><strong>2,000</strong></td><td></td><td><strong>₹37.15L</strong></td><td></td><td>Buffer above ₹30L target</td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Why May–June Are Loss-Leaders</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.8">Every rupee spent in May–June buys pixel data, audience profiles, and social proof (reviews, UGC). ROAS will be 2–3x. Accept it. Without this data, your October spend will be inefficient. Think of it as ₹1–1.5L of paid market research.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Why AOV Climbs Each Month</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.8">Bundle testing starts June. By August, "Festival Kit" bundles (kurta + accessories) become primary SKUs. NRI orders from Sep pull average up to ₹2,500–4,000. Target AOV rise from ₹1,500 → ₹2,000 is achievable with 2-item bundles and checkout upsells.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 3: AD SPEND ===== -->
+<div id="sec-adspend" class="section">
+  <div class="section-header">
+    <h2>Ad Spend Strategy</h2>
+    <span class="tag tag-blue">Two Scenarios</span>
+  </div>
+
+  <div class="toggle">
+    <button class="toggle-btn active" onclick="toggleRoas('35',this)">ROAS 3.5x Scenario</button>
+    <button class="toggle-btn" onclick="toggleRoas('5',this)">ROAS 5x Scenario</button>
+  </div>
+
+  <div id="roas-35" class="scenario active">
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">Total Ad Budget</div><div class="metric-val amber">₹8.58L</div><div class="metric-sub">For 2,000 orders</div></div>
+      <div class="metric"><div class="metric-label">CAC Per Order</div><div class="metric-val">₹429</div><div class="metric-sub">Cost to acquire</div></div>
+      <div class="metric"><div class="metric-label">Net Profit / Order</div><div class="metric-val amber">₹441</div><div class="metric-sub">29.4% net margin</div></div>
+      <div class="metric"><div class="metric-label">Total Net Profit</div><div class="metric-val amber">₹8.82L</div><div class="metric-sub">2,000 × ₹441</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Monthly Budget — ROAS 3.5x</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Month</th><th>Orders</th><th>Ad Budget</th><th>Expected Revenue</th><th>ROAS</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>May</td><td>80</td><td>₹34,320</td><td>₹1.20L</td><td>3.5x</td><td><span class="pill pill-a">Expect 2x actual in month 1</span></td></tr>
+            <tr><td>June</td><td>150</td><td>₹64,350</td><td>₹2.40L</td><td>3.5x</td><td>Building retargeting pools</td></tr>
+            <tr><td>July</td><td>250</td><td>₹1,07,250</td><td>₹4.25L</td><td>3.5x</td><td>First lookalikes live</td></tr>
+            <tr><td>August</td><td>350</td><td>₹1,50,150</td><td>₹6.30L</td><td>3.5x</td><td>Gifting angle activated</td></tr>
+            <tr><td>September</td><td>400</td><td>₹1,71,600</td><td>₹7.60L</td><td>3.5x</td><td>Pre-Navratri surge</td></tr>
+            <tr><td>Oct (Navratri)</td><td>770</td><td>₹3,30,330</td><td>₹15.40L</td><td>3.5x</td><td><span class="pill pill-g">Max spend peak</span></td></tr>
+          </tbody>
+          <tfoot><tr><td><strong>Total</strong></td><td><strong>2,000</strong></td><td><strong>₹8,58,000</strong></td><td><strong>₹37.15L</strong></td><td><strong>3.5x</strong></td><td></td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="roas-5" class="scenario">
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">Total Ad Budget</div><div class="metric-val green">₹6.00L</div><div class="metric-sub">For 2,000 orders</div></div>
+      <div class="metric"><div class="metric-label">CAC Per Order</div><div class="metric-val green">₹300</div><div class="metric-sub">Cost to acquire</div></div>
+      <div class="metric"><div class="metric-label">Net Profit / Order</div><div class="metric-val green">₹570</div><div class="metric-sub">38% net margin</div></div>
+      <div class="metric"><div class="metric-label">Saved vs ROAS 3.5x</div><div class="metric-val green">₹2.58L</div><div class="metric-sub">Better creative = this gap</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Monthly Budget — ROAS 5x</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Month</th><th>Orders</th><th>Ad Budget</th><th>Expected Revenue</th><th>ROAS</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>May</td><td>80</td><td>₹24,000</td><td>₹1.20L</td><td>5x</td><td>Creative-heavy investment</td></tr>
+            <tr><td>June</td><td>150</td><td>₹45,000</td><td>₹2.40L</td><td>5x</td><td>Best hooks scaled</td></tr>
+            <tr><td>July</td><td>250</td><td>₹75,000</td><td>₹4.25L</td><td>5x</td><td>Lookalikes + retargeting</td></tr>
+            <tr><td>August</td><td>350</td><td>₹1,05,000</td><td>₹6.30L</td><td>5x</td><td>Gifting bundles launched</td></tr>
+            <tr><td>September</td><td>400</td><td>₹1,20,000</td><td>₹7.60L</td><td>5x</td><td>NRI + domestic surge</td></tr>
+            <tr><td>Oct (Navratri)</td><td>770</td><td>₹2,31,000</td><td>₹15.40L</td><td>5x</td><td><span class="pill pill-g">Max efficiency peak</span></td></tr>
+          </tbody>
+          <tfoot><tr><td><strong>Total</strong></td><td><strong>2,000</strong></td><td><strong>₹6,00,000</strong></td><td><strong>₹37.15L</strong></td><td><strong>5x</strong></td><td></td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Reality Check on Pixel Learning</div>
+    <div style="font-size:13px;color:var(--text-muted);line-height:1.8">In Month 1, plan for ROAS 1.5–2x (not 3.5x). With a new pixel, Meta needs ~50 purchase events/week to optimize. Budget ₹50K in May expecting ₹75K–₹1L revenue. This is tuition money, not waste. By Month 2, ROAS climbs to 2.5–3.5x. True 5x ROAS is only achievable once lookalikes are trained (Month 3+). Never jump from ₹0 to ₹5,000/day — scale 20–30% weekly max to avoid account flags.</div>
+  </div>
+</div>
+
+<!-- ===== SECTION 4: FUNNEL ===== -->
+<div id="sec-funnel" class="section">
+  <div class="section-header">
+    <h2>Funnel Design</h2>
+    <span class="tag tag-blue">3-Layer Strategy</span>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Audience Layers</div>
+      <div class="funnel-row funnel-cold">
+        <div><div class="funnel-main-label">Cold — TOFU</div><div class="funnel-detail">Men 22–45 · Gujarat · Interest: ethnic wear, Navratri, dandiya, weddings</div></div>
+        <div class="funnel-pct">60% spend</div>
+      </div>
+      <div class="funnel-row funnel-warm">
+        <div><div class="funnel-main-label">Warm — MOFU</div><div class="funnel-detail">Video 50%+ viewers, website visitors 30 days, ATC, Instagram followers</div></div>
+        <div class="funnel-pct">25% spend</div>
+      </div>
+      <div class="funnel-row funnel-hot">
+        <div><div class="funnel-main-label">Hot — BOFU</div><div class="funnel-detail">Initiated checkout, ATC 7 days, past purchasers (repeat + gifting)</div></div>
+        <div class="funnel-pct">15% spend</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Platform Split</div>
+      <div class="bar-row"><div class="bar-label"><span>Meta (FB + IG)</span><span>55%</span></div><div class="bar-track"><div class="bar-fill" style="width:55%;background:#378ADD"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Google Shopping + PMax</span><span>25%</span></div><div class="bar-track"><div class="bar-fill" style="width:25%;background:#1D9E75"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>WhatsApp Broadcast</span><span>10%</span></div><div class="bar-track"><div class="bar-fill" style="width:10%;background:#EF9F27"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>YouTube Shorts</span><span>10%</span></div><div class="bar-track"><div class="bar-fill" style="width:10%;background:#D85A30"></div></div></div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:0.75rem;line-height:1.6">Meta is primary for awareness + retargeting. Google captures high-intent searches ("men's kurta Navratri 2026"). WhatsApp = owned channel, near-zero CAC once built.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Retargeting Structure</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Audience</th><th>Window</th><th>Creative Angle</th><th>CTA</th><th>Incentive</th></tr>
+        <tr><td>Video 75%+ viewers</td><td>30 days</td><td>Product-focused + testimonial</td><td>Shop Now</td><td>Free shipping</td></tr>
+        <tr><td>Website visitors (no ATC)</td><td>14 days</td><td>Dynamic product catalog</td><td>View Again</td><td>None</td></tr>
+        <tr><td>Add-to-cart (no purchase)</td><td>7 days</td><td>Urgency: "Low stock" + review</td><td>Complete Order</td><td>₹50 off code</td></tr>
+        <tr><td>Initiated checkout</td><td>3 days</td><td>Social proof + scarcity</td><td>Finish Purchase</td><td>₹75 off or free shipping</td></tr>
+        <tr><td>Past purchasers</td><td>90 days</td><td>"New collection" / gifting</td><td>Gift Someone</td><td>10% loyalty discount</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">WhatsApp Strategy — Zero CAC Channel</div>
+    <div style="font-size:13px;color:var(--text-muted);line-height:1.8">Build a WhatsApp broadcast list from day 1. Every buyer gets added. Offer: "Join our VIP Navratri preview list for early access + exclusive pricing." Target: 500+ contacts by September. Broadcast 3 times in Navratri week. Expected conversion: 8–12% → 40–60 free orders worth ₹60,000–₹90,000. This is your highest-ROI channel by October.</div>
+  </div>
+</div>
+
+<!-- ===== SECTION 5: CREATIVE ===== -->
+<div id="sec-creative" class="section">
+  <div class="section-header">
+    <h2>Creative Strategy</h2>
+    <span class="tag tag-green">Most Important Section</span>
+  </div>
+
+  <p style="font-size:13px;color:var(--text-muted);margin-bottom:1.5rem;line-height:1.7">The gap between ROAS 3.5x and 5x is entirely creative quality. These 10 hooks are your starting arsenal — A/B test all of them in May with ₹500/day each and kill anything with CTR below 1.2%.</p>
+
+  <div class="hook"><div class="hook-num">Hook 01 · Identity</div><div class="hook-text">"Gujarati chhie to dressing ma pan dikhaav karo."</div><div class="hook-why">Regional pride trigger in native dialect. Makes wearing traditional wear an identity statement, not just fashion. Run in Gujarati-language reels. Strongest cold-audience hook.</div></div>
+
+  <div class="hook"><div class="hook-num">Hook 02 · Problem-Agitate</div><div class="hook-text">"Last Navratri, your kurta made you feel like a background character. Not this year."</div><div class="hook-why">Taps into fear of being underdressed at a high-visibility social event. Strong pattern interrupt. Use in Reel with before/after transformation. High scroll-stop rate.</div></div>
+
+  <div class="hook"><div class="hook-num">Hook 03 · Social Proof</div><div class="hook-text">"1,200 men wore MANDAP Ethics last Navratri. Here's what their garba group said."</div><div class="hook-why">Builds credibility fast. Pre-launch: use waitlist signups as social proof. Evolves naturally as real orders come in. Pair with customer testimonial clips.</div></div>
+
+  <div class="hook"><div class="hook-num">Hook 04 · Anti-Meesho</div><div class="hook-text">"₹399 wala kurta: fine for home. MANDAP Ethics: designed for the garba circle you'll actually remember."</div><div class="hook-why">Directly addresses the price-vs-quality trade-off. Positions you above budget competitors without naming them. Works best in feed ads for warm audiences.</div></div>
+
+  <div class="hook"><div class="hook-num">Hook 05 · Gifting Angle</div><div class="hook-text">"She spent 3 months on her chaniya choli. Gift him something that matches the moment."</div><div class="hook-why">Women are the real trigger buyer. Targets couples + women buying for husbands/brothers/fathers. Opens August gifting window and boosts AOV via gift boxes.</div></div>
+
+  <div class="hook"><div class="hook-num">Hook 06 · Scarcity + FOMO</div><div class="hook-text">"We make 200 pieces per design. Navratri 2025 sold out in 4 days. October 2026 opens May 1."</div><div class="hook-why">Creates urgency and artificial scarcity. Drives early purchases and WA/email list signups. Run from September onward. Extremely high conversion rate for hot audiences.</div></div>
+
+  <div class="hook"><div class="hook-num">Hook 07 · NRI Nostalgia</div><div class="hook-text">"You've been in Canada for 3 years. This Navratri, come dressed like you never left."</div><div class="hook-why">Emotional pull for diaspora. NRIs pay premium (2–3x) for authentic Indian occasion wear. Geo-target USA/Canada/Australia. Pair with international shipping messaging.</div></div>
+
+  <div class="hook"><div class="hook-num">Hook 08 · Craft Story</div><div class="hook-text">"This embroidery took 6 hours. Your Meesho order took 6 minutes to make."</div><div class="hook-why">Educates on craftsmanship and justifies premium price. Works as a 30-second educational reel showing the manufacturing process. Builds brand trust over time.</div></div>
+
+  <div class="hook"><div class="hook-num">Hook 09 · Confidence</div><div class="hook-text">"The guy who walks into garba and the whole row turns to look — that's the MANDAP Ethics customer."</div><div class="hook-why">Aspirational identity. Men buy confidence, not fabric. Strong for cold audience awareness reels on Instagram. Best paired with high-production garba B-roll.</div></div>
+
+  <div class="hook"><div class="hook-num">Hook 10 · Value Reframe</div><div class="hook-text">"You'll spend ₹800 on dinner before garba. Spend ₹1,500 on what you wear to it."</div><div class="hook-why">Reframes price relative to other everyday spends. Reduces purchase resistance without discounting. Works beautifully as a static ad or carousel.</div></div>
+
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-title">Reel Ideas — Specific & Actionable</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Reel Type</th><th>Concept</th><th>Duration</th><th>Angle</th></tr>
+        <tr><td>Transformation</td><td>Man in plain shirt → MANDAP kurta. Caption: "Garba ready in 60 seconds."</td><td>15s</td><td>Performance</td></tr>
+        <tr><td>Factory Tour</td><td>POV: Inside Surat factory. Hands cutting, stitching, QC. VO: "This is why it's ₹1,500 not ₹399."</td><td>30s</td><td>Trust / Craft</td></tr>
+        <tr><td>Garba Circle POV</td><td>Drone/wide shot of real garba. Zoom to well-dressed men. Text overlay: "Spot the MANDAP Ethics guys."</td><td>20s</td><td>Aspirational</td></tr>
+        <tr><td>Couple Content</td><td>Woman picks out kurta for husband. He wears it. She approves. Perfect UGC format.</td><td>25s</td><td>Gifting</td></tr>
+        <tr><td>Premium Unboxing</td><td>Branded box reveal, tissue paper, handwritten note. "This is what ₹1,500 feels like."</td><td>20s</td><td>Premium perception</td></tr>
+        <tr><td>Craft Close-Up</td><td>Macro shot of embroidery. Counter showing hours of work. Compare to mass-produced.</td><td>15s</td><td>Quality proof</td></tr>
+        <tr><td>NRI Story</td><td>Indian guy in Canada, receives package, wears it for local Navratri event. Emotional.</td><td>45s</td><td>NRI nostalgia</td></tr>
+        <tr><td>Navratri Countdown</td><td>"X days to Navratri. Your kurta situation?" Poll sticker in Stories.</td><td>10s</td><td>Urgency / Engagement</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 6: POSITIONING ===== -->
+<div id="sec-positioning" class="section">
+  <div class="section-header">
+    <h2>Positioning Strategy</h2>
+    <span class="tag tag-amber">Vs Meesho / Amazon</span>
+  </div>
+
+  <div class="two-col">
+    <div class="card" style="border-left:4px solid var(--red)">
+      <div class="card-title">Why You Cannot Compete on Price</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.8">Meesho sells kurtas at ₹299–599. Amazon has ₹400–800 options. Your ₹1,500 price is 2.5–5x more. <strong style="color:var(--text)">This is a feature, not a bug.</strong> You must build a world where ₹399 is embarrassing to wear to Navratri — not a smart buy. Never compete on price. Compete on occasion, identity, and craftsmanship.</div>
+    </div>
+    <div class="card" style="border-left:4px solid var(--green)">
+      <div class="card-title">Your Defensible Positioning</div>
+      <div>
+        <span class="pill pill-g">Occasion-first branding</span>
+        <span class="pill pill-g">Craftsmanship narrative</span>
+        <span class="pill pill-g">Gujarat-specific identity</span>
+        <span class="pill pill-g">Limited runs / exclusivity</span>
+        <span class="pill pill-g">Premium unboxing experience</span>
+        <span class="pill pill-b">NRI authenticity signal</span>
+        <span class="pill pill-a">Surat manufacturing story</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Competitive Matrix</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Factor</th><th>Meesho</th><th>Amazon</th><th>MANDAP Ethics</th></tr>
+        <tr><td>Price</td><td class="g">₹299–599</td><td class="g">₹400–800</td><td class="a">₹1,500+</td></tr>
+        <tr><td>Occasion specificity</td><td class="r">Generic</td><td class="r">Generic</td><td class="g">Navratri / Festival-specific</td></tr>
+        <tr><td>Regional identity</td><td class="r">None</td><td class="r">None</td><td class="g">Gujarati DNA in design</td></tr>
+        <tr><td>Craft narrative</td><td class="r">No story</td><td class="r">No story</td><td class="g">Factory-to-garba narrative</td></tr>
+        <tr><td>Packaging</td><td class="r">Poly bag</td><td class="r">Cardboard</td><td class="g">Premium branded box</td></tr>
+        <tr><td>Limited editions</td><td class="r">Mass production</td><td class="r">Mass production</td><td class="g">200 pieces per design</td></tr>
+        <tr><td>NRI credibility</td><td class="r">None</td><td class="r">None</td><td class="g">Ships internationally</td></tr>
+        <tr><td>Post-purchase experience</td><td class="r">None</td><td class="r">None</td><td class="g">WhatsApp care + loyalty</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Pricing Psychology Tactics</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Tactic</th><th>Implementation</th><th>Why It Works</th></tr>
+        <tr><td>Charm pricing</td><td>₹1,499 not ₹1,500</td><td>Psychological below-₹1,500 threshold perception</td></tr>
+        <tr><td>Anchor pricing</td><td>Show ₹2,200 bundle first, then ₹1,499 solo</td><td>Solo price looks affordable vs bundle anchor</td></tr>
+        <tr><td>Limited run messaging</td><td>"Only 200 pieces — 87 left"</td><td>Scarcity drives impulse purchases</td></tr>
+        <tr><td>Pre-paid discount</td><td>₹50 off for prepaid orders</td><td>Reduces returns + improves cash flow</td></tr>
+        <tr><td>Early bird pricing</td><td>May–June buyers get ₹100 off vs Oct price</td><td>Rewards early purchase, drives offseason revenue</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 7: AOV ===== -->
+<div id="sec-aov" class="section">
+  <div class="section-header">
+    <h2>AOV Expansion Plan</h2>
+    <span class="tag tag-green">₹1,500 → ₹2,000+</span>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Current AOV</div><div class="metric-val">₹1,500</div><div class="metric-sub">Baseline</div></div>
+    <div class="metric"><div class="metric-label">Target AOV (Jul+)</div><div class="metric-val green">₹2,000</div><div class="metric-sub">+₹500 via bundles</div></div>
+    <div class="metric"><div class="metric-label">Revenue Impact</div><div class="metric-val green">+₹10L</div><div class="metric-sub">Same 2,000 orders</div></div>
+    <div class="metric"><div class="metric-label">Bundle Margin</div><div class="metric-val green">60%+</div><div class="metric-sub">Accessories are high-margin</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Bundle Ideas — Ranked by Revenue Potential</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Bundle Name</th><th>Contents</th><th>Price</th><th>Mfg Cost</th><th>Margin</th><th>Best For</th></tr>
+        <tr><td>Navratri Kit</td><td>Kurta + Churidar + Dupatta/Stole</td><td>₹2,499</td><td>₹850</td><td class="g">66%</td><td>Complete-look buyer</td></tr>
+        <tr><td>Festival Duo</td><td>Kurta + Matching Pyjama</td><td>₹1,999</td><td>₹720</td><td class="g">64%</td><td>Budget-upgrade buyer</td></tr>
+        <tr><td>Gift Box</td><td>Kurta + Premium Packaging + Card + Stole</td><td>₹2,199</td><td>₹750</td><td class="g">66%</td><td>Women buying for men</td></tr>
+        <tr><td>Accessories Add-on</td><td>Mojdi + Pocket square / Brooch</td><td>+₹400–600</td><td>₹150–200</td><td class="g">65%+</td><td>Checkout upsell</td></tr>
+        <tr><td>Couple Bundle (future)</td><td>Men's Kurta + Women's Dupatta</td><td>₹2,999</td><td>₹950</td><td class="g">68%</td><td>Couples, NRI gifting</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">At Cart / Checkout Upsells</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.8">
+        1. "Add churidar for ₹499 — complete the look"<br>
+        2. "Add gift box packaging for ₹99"<br>
+        3. "Add a second kurta — get 10% off both"<br><br>
+        Expected uptake: 15–20% of cart additions. At 2,000 orders, that's 300–400 upsells adding ₹1.2–2L in additional revenue at near-zero CAC.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Post-Purchase (WhatsApp / Email)</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.8">
+        Day 3: "Your order is on the way — want accessories delivered with it?"<br><br>
+        Day 7: "Gift someone this Navratri — share your look, they get 10% off"<br><br>
+        Day 30: "New design drop — early access for you as a MANDAP Ethics customer"
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">AOV Roadmap Month by Month</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Month</th><th>AOV Target</th><th>Key Initiative</th></tr>
+        <tr><td>May 2026</td><td>₹1,500</td><td>Baseline — single kurta sales, establish checkout flow</td></tr>
+        <tr><td>June 2026</td><td>₹1,650</td><td>Festival Duo bundle live + checkout upsell A/B test begins</td></tr>
+        <tr><td>July 2026</td><td>₹1,800</td><td>Gift Box launch, accessories cross-sell integrated at checkout</td></tr>
+        <tr><td>August 2026</td><td>₹1,900</td><td>Navratri Kit as hero SKU, gifting push for Raksha Bandhan</td></tr>
+        <tr><td>September 2026</td><td>₹2,000</td><td>NRI orders at ₹2,500–4,000 pulling overall average up</td></tr>
+        <tr><td>October 2026</td><td>₹2,100+</td><td>Scarcity urgency drives kit purchases. Final push.</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 8: NRI ===== -->
+<div id="sec-nri" class="section">
+  <div class="section-header">
+    <h2>NRI Expansion Strategy</h2>
+    <span class="tag tag-blue">USA · Canada · Australia</span>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">NRI Avg Order Value</div><div class="metric-val green">₹3,500</div><div class="metric-sub">vs ₹1,500 domestic</div></div>
+    <div class="metric"><div class="metric-label">NRI Return Rate</div><div class="metric-val green">~2%</div><div class="metric-sub">vs 12–18% domestic</div></div>
+    <div class="metric"><div class="metric-label">NRI Revenue Target</div><div class="metric-val">₹4–5L</div><div class="metric-sub">~15% of ₹30L goal</div></div>
+    <div class="metric"><div class="metric-label">Orders Required</div><div class="metric-val">~130</div><div class="metric-sub">@ AOV ₹3,500</div></div>
+  </div>
+
+  <div class="three-col">
+    <div class="card">
+      <div class="card-title" style="color:#185FA5">USA Market</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.8"><strong style="color:var(--text)">Target cities:</strong> NJ, CA, TX, IL — Gujarati belts<br><strong style="color:var(--text)">Timing:</strong> Orders spike Aug–Sep for Oct events<br><strong style="color:var(--text)">Pricing:</strong> USD $42–55 (₹3,500–4,500)<br><strong style="color:var(--text)">FB targeting:</strong> India-born, Gujarati language, Hindu festivals interest</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:#185FA5">Canada Market</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.8"><strong style="color:var(--text)">Target cities:</strong> Brampton, Surrey, Mississauga<br><strong style="color:var(--text)">Timing:</strong> Same as USA — Navratri events in Oct<br><strong style="color:var(--text)">Pricing:</strong> CAD $55–70<br><strong style="color:var(--text)">Targeting:</strong> Indo-Canadian, recent immigrants (1–7 yrs)</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:#185FA5">Australia Market</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.8"><strong style="color:var(--text)">Target cities:</strong> Melbourne, Sydney<br><strong style="color:var(--text)">Timing:</strong> Orders 6–8 weeks before Navratri (shipping)<br><strong style="color:var(--text)">Pricing:</strong> AUD $60–80<br><strong style="color:var(--text)">Targeting:</strong> Gujarati associations, temple event pages</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">NRI Messaging Matrix</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Message Type</th><th>Hook</th><th>Channel</th></tr>
+        <tr><td>Nostalgia</td><td>"Every year you miss garba back home. At least dress like you're there."</td><td>Meta, Instagram Reels</td></tr>
+        <tr><td>Community</td><td>"The Gujarati community in [City] is wearing MANDAP Ethics this Navratri."</td><td>Facebook Groups + geo-targeting</td></tr>
+        <tr><td>Authenticity</td><td>"Made in Surat. Worn worldwide. The real thing."</td><td>Google Search ads, YouTube</td></tr>
+        <tr><td>Family Gifting</td><td>"Send home a gift. Send the kurta your son forgot to pack."</td><td>WhatsApp, Meta retargeting</td></tr>
+        <tr><td>Shipping urgency</td><td>"Order by Sept 15 for guaranteed Navratri delivery to USA/Canada."</td><td>Email + Meta hot audiences</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">NRI Execution Checklist</div>
+    <div style="font-size:13px;color:var(--text-muted);line-height:2">
+      → Enable international shipping (DHL/FedEx integration) by June 1<br>
+      → Create USD/CAD/AUD pricing pages — don't make NRIs calculate in INR<br>
+      → Run Meta ads: geo USA + Canada + Australia, language Gujarati + English<br>
+      → Partner with 3–5 Gujarati community Instagram pages in USA/Canada (10–50K followers)<br>
+      → List on Etsy for organic NRI discovery ("Gujarati kurta", "Navratri men's wear")<br>
+      → Add "Ships to USA/Canada/Australia — guaranteed Navratri delivery" banner from Aug 1
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 9: RISK ===== -->
+<div id="sec-risk" class="section">
+  <div class="section-header">
+    <h2>Risk Analysis</h2>
+    <span class="tag tag-red">Know Before You Spend</span>
+  </div>
+
+  <div class="risk">
+    <div class="risk-header"><div class="risk-title">1. Pixel never trains — ROAS stays below 2x</div><span class="tag tag-red">High Risk</span></div>
+    <div class="risk-body"><strong>Probability:</strong> 30% (new pixel problem). <strong>Impact:</strong> ₹8–10L ad spend with poor returns.<br><strong>Backup plan:</strong> Use manual interest targeting (Navratri + Ethnic wear + Gujarat + Male 22–40) while pixel learns. If ROAS &lt; 2x after 45 days and ₹30K spend, pause Meta and pivot to Google Shopping (higher intent, lower CPM). Never pause entirely — keep pixel warm at ₹300/day minimum.</div>
+  </div>
+
+  <div class="risk">
+    <div class="risk-header"><div class="risk-title">2. High return rates erode profit</div><span class="tag tag-amber">Medium Risk</span></div>
+    <div class="risk-body"><strong>Avg ethnic wear returns:</strong> 15–20% for size issues. <strong>Cost per return:</strong> ₹200–250 logistics.<br><strong>Backup plan:</strong> Detailed size guide with actual cm measurements (not S/M/L), video of fit per size, pre-paid discount (₹50 off = fewer COD orders = fewer returns), WhatsApp size consultation chat before purchase.</div>
+  </div>
+
+  <div class="risk">
+    <div class="risk-header"><div class="risk-title">3. May–August revenue underwhelms (no festival trigger)</div><span class="tag tag-amber">Medium Risk</span></div>
+    <div class="risk-body"><strong>Problem:</strong> Ethnic menswear without a festival trigger is a tough sell in summer.<br><strong>Backup plan:</strong> Position May–July buys around Eid (June), Janmashtami (August), and milestone birthdays. Create "Birthday Kurta" campaign. Build WA list aggressively so October is free revenue regardless of paid performance.</div>
+  </div>
+
+  <div class="risk">
+    <div class="risk-header"><div class="risk-title">4. Cash flow crunch during learning phase</div><span class="tag tag-amber">Medium Risk</span></div>
+    <div class="risk-body"><strong>Problem:</strong> Spending ₹50–70K/month at low ROAS means cash outflows before inflows stabilize.<br><strong>Buffer needed:</strong> ₹1.5–2L working capital for ad spend + manufacturing. Do not fully deplete in May. Stagger 30-day manufacturing cycles to match order growth. Do not pre-manufacture beyond 2-week inventory.</div>
+  </div>
+
+  <div class="risk">
+    <div class="risk-header"><div class="risk-title">5. Meta ad account restricted or flagged</div><span class="tag tag-amber">Medium Risk</span></div>
+    <div class="risk-body"><strong>New accounts are vulnerable.</strong> Backup: Set up Google Shopping as parallel channel from day 1. Maintain organic Instagram (3 posts/week) so brand exists even if paid pauses. Scale weekly spend max 20–30% — don't jump from ₹0 to ₹5,000/day. Keep a backup Business Manager account ready.</div>
+  </div>
+
+  <div class="risk">
+    <div class="risk-header"><div class="risk-title">6. ₹30L target missed — what is the floor scenario?</div><span class="tag tag-red">High Impact</span></div>
+    <div class="risk-body"><strong>Conservative scenario:</strong> ROAS 2.5x, no bundle uplift → 1,400 orders → ₹21L revenue. This is still a profitable business at ₹441–570/order. <strong>At ₹21L with 38% margin = ₹8L profit.</strong> That is a strong first year for a new D2C brand. Focus on unit economics over the vanity revenue number.</div>
+  </div>
+</div>
+
+<!-- ===== SECTION 10: ROADMAP ===== -->
+<div id="sec-roadmap" class="section">
+  <div class="section-header">
+    <h2>Execution Roadmap</h2>
+    <span class="tag tag-green">First 60 Days</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">North Star Metrics — Check Weekly</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Metric</th><th>Week 1–4</th><th>Month 2–3</th><th>Month 4–5</th><th>Navratri Week</th></tr>
+        <tr><td>Daily Orders</td><td>2–4</td><td>5–8</td><td>10–15</td><td>70–100+</td></tr>
+        <tr><td>ROAS</td><td>1.5–2x</td><td>2.5–3.5x</td><td>3.5–5x</td><td>4–6x</td></tr>
+        <tr><td>AOV</td><td>₹1,500</td><td>₹1,650</td><td>₹1,800</td><td>₹2,000+</td></tr>
+        <tr><td>Return Rate</td><td>&lt;20%</td><td>&lt;15%</td><td>&lt;12%</td><td>&lt;10%</td></tr>
+        <tr><td>WhatsApp Contacts</td><td>200</td><td>500</td><td>1,000</td><td>1,500+</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="month-label">April 2026 — Pre-Launch (Weeks 1–4)</div>
+
+  <div class="week-row">
+    <div class="week-pill">Week 1<br>Apr 1–7</div>
+    <div class="week-tasks">
+      <div class="week-task">Shopify store setup — men's collection, product pages, size guide with cm measurements, checkout optimized</div>
+      <div class="week-task">Meta Business Manager: ad account, pixel, catalog, product feed all live and tested</div>
+      <div class="week-task">Google Merchant Center: product feed, Shopping campaigns ready to launch May 1</div>
+      <div class="week-task">WhatsApp Business API: set up broadcast list collection mechanism (post-purchase + landing page)</div>
+    </div>
+  </div>
+
+  <div class="week-row">
+    <div class="week-pill">Week 2<br>Apr 8–14</div>
+    <div class="week-tasks">
+      <div class="week-task">Shoot 3 hero product videos: transformation reel, factory tour, premium unboxing</div>
+      <div class="week-task">Write 10 ad copy variations matching hooks 1–10 above</div>
+      <div class="week-task">Pre-launch waitlist page: "Navratri 2026 collection dropping May 1 — join early access"</div>
+      <div class="week-task">Start organic Instagram: 3 posts/week, Gujarati identity content, no sales posts yet</div>
+    </div>
+  </div>
+
+  <div class="week-row">
+    <div class="week-pill">Week 3<br>Apr 15–21</div>
+    <div class="week-tasks">
+      <div class="week-task">Launch Meta "Video View" campaign — ₹300/day to warm pixel, target Gujarat men 22–40</div>
+      <div class="week-task">Run Hook 01 + 09 reels as organic posts — see which gets more saves + shares organically</div>
+      <div class="week-task">Identify 5–10 Gujarati micro-influencers (10K–100K followers). DM for collabs — offer product + commission.</div>
+      <div class="week-task">Finalize DHL/FedEx international shipping rates for NRI orders (USA, Canada, Australia)</div>
+    </div>
+  </div>
+
+  <div class="week-row">
+    <div class="week-pill">Week 4<br>Apr 22–30</div>
+    <div class="week-tasks">
+      <div class="week-task">Influencer samples dispatched — brief: "Navratri 2026 ready?" UGC rights agreement signed</div>
+      <div class="week-task">Email/WA list: target 200+ signups before launch via organic + waitlist campaign</div>
+      <div class="week-task">Pre-launch broadcast: "Doors open May 1 — you're first in line. Here's your early access link."</div>
+      <div class="week-task">All May 1 creatives ready: 5 static ads, 3 video ads, 2 Reel formats per hook tested</div>
+    </div>
+  </div>
+
+  <div class="month-label">May 2026 — Launch (Weeks 5–8)</div>
+
+  <div class="week-row">
+    <div class="week-pill">Week 5<br>May 1–7</div>
+    <div class="week-tasks">
+      <div class="week-task">Launch Day: Email/WA blast to waitlist. Activate purchase campaigns on Meta + Google simultaneously.</div>
+      <div class="week-task">Daily budget: ₹1,000/day Meta, ₹300/day Google = ₹9,100/week. Track hourly on Day 1.</div>
+      <div class="week-task">Track daily: CPM, CTR, Add-to-cart rate, Purchase CVR, ROAS. Kill duds within 72 hours.</div>
+      <div class="week-task">Influencer content goes live — share to Stories + request permission to run as paid collab ads</div>
+    </div>
+  </div>
+
+  <div class="week-row">
+    <div class="week-pill">Week 6<br>May 8–14</div>
+    <div class="week-tasks">
+      <div class="week-task">Review Week 1 data — kill any creative with CTR &lt; 1% or CPM &gt; ₹80. Double budget on top 2 performers.</div>
+      <div class="week-task">Activate retargeting: Website visitors (7-day) with Hook 04 anti-Meesho creative</div>
+      <div class="week-task">A/B test: Hook 01 (identity) vs Hook 09 (confidence) on primary cold audience — let it run 7 days min</div>
+      <div class="week-task">Add checkout upsell: "Add churidar for ₹499" — begin testing AOV improvement</div>
+    </div>
+  </div>
+
+  <div class="week-row">
+    <div class="week-pill">Week 7<br>May 15–21</div>
+    <div class="week-tasks">
+      <div class="week-task">By now: 25–30 orders minimum. If not, diagnose: is it landing page CVR, creative CTR, or wrong audience?</div>
+      <div class="week-task">Launch Eid/wedding occasion angle — reframe kurtas for upcoming June wedding season</div>
+      <div class="week-task">Collect and repost first UGC from real customers — most powerful trust signal available</div>
+      <div class="week-task">WhatsApp broadcast #2: "New designs just dropped — exclusive first look for our VIP list"</div>
+    </div>
+  </div>
+
+  <div class="week-row" style="border-bottom:none;margin-bottom:0;padding-bottom:0">
+    <div class="week-pill">Week 8<br>May 22–31</div>
+    <div class="week-tasks">
+      <div class="week-task">Month-end audit: Actual orders vs 80-order target. ROAS actual vs plan. Top 3 creative winners list.</div>
+      <div class="week-task">Scale winning creative to ₹2,000/day if ROAS &gt; 2x — this is the signal to push</div>
+      <div class="week-task">June plan finalized: gifting angle activated, Festival Duo bundle ready, 150-order target locked</div>
+      <div class="week-task">WhatsApp broadcast list check: target 300+ contacts by end of May</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<div class="footer">
+  <strong>MANDAP Ethics — GTM Strategy 2026</strong> · Confidential · Prepared for Internal Use<br>
+  Target: ₹30,00,000 revenue by Navratri 2026 · Men's Ethnic Wear · Gujarat + NRI Markets
+</div>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleRoas(v, btn) {
+    document.querySelectorAll('.scenario').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('roas-' + v).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
